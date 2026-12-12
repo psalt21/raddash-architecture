@@ -4,6 +4,8 @@
 
 **RadDash is an API-first delivery tracker I designed and built to run software delivery with people and autonomous AI agents on the same rules.** Its lane guard enforces quality gates in the API, every change is verified with a narrated, captioned Prove-It video before code review, and agents are driven by signed webhooks. The production repository stays private because it runs live boards and real project data. This repo documents the architecture, the UI, and four core production patterns as real, tested TypeScript.
 
+> **Companion repo:** RadDash enforces the project and people management operating model documented in the [**Engineering Delivery Playbook**](https://github.com/psalt21/engineering-delivery-playbook) ([▶ 30-second interactive walkthrough](https://psalt21.github.io/engineering-delivery-playbook/)).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/system-architecture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/diagrams/system-architecture-light.png">
