@@ -4,6 +4,12 @@
 
 **RadDash is an API-first delivery tracker I designed and built to run software delivery with people and autonomous AI agents on the same rules.** Its lane guard enforces quality gates in the API, every change is verified with a narrated, captioned Prove-It video before code review, and agents are driven by signed webhooks. The production repository stays private because it runs live boards and real project data. This repo documents the architecture, the UI, and four core production patterns as real, tested TypeScript.
 
+## Why this exists
+
+AI-assisted development makes code cheap to produce, so delivery needs a process that keeps quality and status trustworthy. RadDash is that process in software: lane gates, Prove-It evidence, and time accounting come from the board itself, so delivery flow and metrics are reliably a given rather than something to chase.
+
+That frees engineering leaders and teams to spend their attention where the bottleneck now sits: communication, alignment, and human signals such as hesitation, friction, and morale (not emotion, but the early warnings dashboards miss). Nobody has to ask "what's the status?" or firefight disorganization when the board already answers it. Reliable data plus attention to people is what takes a team to the next level.
+
 > **Companion repo:** RadDash enforces the project and people management operating model documented in the [**Engineering Delivery Playbook**](https://github.com/psalt21/engineering-delivery-playbook) ([▶ 30-second interactive walkthrough](https://psalt21.github.io/engineering-delivery-playbook/)).
 
 <picture>
@@ -18,6 +24,7 @@
 | --- | --- | --- |
 | 🔒 | **Gates that only live in a prompt get skipped** | A lane-guard state machine in the API. Bots move one lane at a time, and nobody (human or bot) passes a Prove-It gate without the artifact. Refusals are structured `422`s that name the next valid lane. |
 | 🎬 | **Reviewers judge behavior by reading diffs** | Every ticket carries a narrated Prove-It video with validated WebVTT captions and verification links, approved before code review starts. |
+| 💬 | **Leaders chase status instead of talking to people** | The board is the status update. With gates, proof, and metrics reliably in place, one-on-ones and standups go to blockers, hesitation, and alignment. |
 | ⏱️ | **No idea where time actually goes** | Bot active time, human review time, and queue/wait are tracked separately, with idle gaps cut out automatically. |
 | 🤖 | **Agents need a reliable way to know when to act** | Typed, HMAC-signed, idempotent webhooks with retry and backoff wake agent runners. Runners de-duplicate deliveries and ignore their own moves. |
 
