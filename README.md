@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/psalt21/raddash-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/psalt21/raddash-architecture/actions/workflows/ci.yml)
 
-**RadDash is an API-first delivery tracker I designed and built to run software delivery with people and autonomous AI agents on the same rules.** Its lane guard enforces quality gates in the API, every change is verified with a narrated, captioned Prove-It video before code review, and agents are driven by signed webhooks. The production repository stays private because it runs live boards and real project data. This repo documents the architecture, the UI, and four core production patterns as real, tested TypeScript.
+**RadDash is an API-first delivery tracker I designed and built to run software delivery with people and autonomous AI agents on the same rules, from fully human-led work to maximum AI automation.** Its lane guard enforces quality gates in the API, every change is verified with a narrated, captioned Prove-It video before code review, and agents are driven by signed webhooks. The production repository stays private because it runs live boards and real project data. This repo documents the architecture, the UI, and four core production patterns as real, tested TypeScript.
 
 ## Why this exists
 
@@ -27,6 +27,26 @@ That frees engineering leaders and teams to spend their attention where the bott
 | 💬 | **Leaders chase status instead of talking to people** | The board is the status update. With gates, proof, and metrics reliably in place, one-on-ones and standups go to blockers, hesitation, and alignment. |
 | ⏱️ | **No idea where time actually goes** | Bot active time, human review time, and queue/wait are tracked separately, with idle gaps cut out automatically. |
 | 🤖 | **Agents need a reliable way to know when to act** | Typed, HMAC-signed, idempotent webhooks with retry and backoff wake agent runners. Runners de-duplicate deliveries and ignore their own moves. |
+
+## One system, any level of automation
+
+RadDash was the delivery system and sprint board for a team of four engineers, including me, and a product designer, managing a mixed human and AI workflow in one place. It is flexible on purpose. An engineer can work fully human-led, push AI automation as far as it goes inside their own workflow, or land anywhere in between, and the same gates apply every time.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cards/raddash-flex-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/cards/raddash-flex-light.png">
+  <img alt="One system, any level of automation. Human-led: people write, build, and review. Mixed: developers hand pieces of work to AI agents and keep the rest. AI-automated: an individual contributor lets agents carry a ticket from spec to pull request while a person still approves it. The same gates apply at every level: a written spec, automated QA and security checks, a recorded Prove-It verification, human code review and approval before merge, and a large automated test suite enforced in CI." src="docs/cards/raddash-flex-light.png" width="360">
+</picture>
+
+## Who feeds the process
+
+It grew past engineering. Software management, developers, product, stakeholders, and end users all feed the same process. Stakeholders follow project status and raise needs on the board. A field-operations app built RadDash in, so end users submit feedback, bug reports, and feature requests from inside the app they are reporting on. Each submission lands automatically in the RadDash review inbox, where it is refined before it is pulled into a sprint.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cards/raddash-feeds-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/cards/raddash-feeds-light.png">
+  <img alt="How the process is fed. End users report feedback, bugs, and feature requests from inside the field-operations app, and stakeholders follow status and raise needs. Everything lands automatically in the RadDash review inbox to be refined, then is pulled into the sprint, where software management, developers, and product work it, human-led or AI-automated." src="docs/cards/raddash-feeds-light.png" width="360">
+</picture>
 
 ## Product walkthrough
 
