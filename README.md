@@ -10,7 +10,7 @@ AI-assisted development makes code cheap to produce, so delivery needs a process
 
 That frees engineering leaders and teams to spend their attention where the bottleneck now sits: communication, alignment, and human signals such as hesitation, friction, and morale (not emotion, but the early warnings dashboards miss). Nobody has to ask "what's the status?" or firefight disorganization when the board already answers it. Reliable data plus attention to people is what takes a team to the next level.
 
-> **Companion repo:** RadDash enforces the project and people management operating model documented in the [**Engineering Delivery Playbook**](https://github.com/psalt21/engineering-delivery-playbook) ([▶ 30-second interactive walkthrough](https://psalt21.github.io/engineering-delivery-playbook/)).
+> **Companion repo:** RadDash enforces the project and people management operating model documented in the [**Engineering Delivery Playbook**](https://github.com/psalt21/engineering-delivery-playbook).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/system-architecture-dark.png">
